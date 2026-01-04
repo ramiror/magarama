@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MAGARAMA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(3rem, 10vw, 6rem);
+      margin-bottom: 40px;
+      letter-spacing: 0.15em;
+    }
+    .bar-container {
+      width: 80%;
+      max-width: 600px;
+      height: 30px;
+      background: #333;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00ffcc, #00aa88);
+      width: 100%;
+      transition: width 0.5s ease;
+    }
+    .label {
+      margin-top: 12px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>MAGARAMA</h1>
+
+  <div class="bar-container">
+    <div id="bar" class="bar"></div>
+  </div>
+  <div id="label" class="label"></div>
+
+  <script>
+    const today = new Date();
+    const year = (today.getMonth() < 1 || (today.getMonth() === 1 && today.getDate() <= 28))
+      ? today.getFullYear()
+      : today.getFullYear() + 1;
+
+    const start = new Date(year, 0, 1); // 1 de enero
+    const end = new Date(year, 1, 28, 23, 59, 59); // 28 de febrero
+
+    const total = end - start;
+    const elapsed = Math.min(Math.max(today - start, 0), total);
+    const remainingRatio = 1 - elapsed / total;
+
+    const bar = document.getElementById('bar');
+    bar.style.width = (remainingRatio * 100).toFixed(2) + '%';
+
+    const daysLeft = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+    document.getElementById('label').textContent = daysLeft > 0
+      ? `Quedan ${daysLeft} días hasta el 28/02`
+      : 'Se terminó la joda';
+  </script>
+</body>
+</html>
